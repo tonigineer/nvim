@@ -117,22 +117,6 @@ return {
                 markdown = { "prettierd" },
             },
             formatters = {
-                stylua = {
-                    prepend_args = {
-                        "--indent-type",
-                        "Spaces",
-                        "--indent-width",
-                        "4",
-                        "--column-width",
-                        "80",
-                        "--quote-style",
-                        "ForceDouble",
-                        "--call-parentheses",
-                        "Always",
-                        "--collapse-simple-statement",
-                        "Always",
-                    },
-                },
                 shfmt = {
                     prepend_args = { "-i", "4", "-ci" },
                 },
@@ -211,7 +195,7 @@ return {
         end,
     },
 
--- ——— Treesitter ——————————————————————————————————————————————————————————
+    -- ——— Treesitter ——————————————————————————————————————————————————————————
     {
         "nvim-treesitter/nvim-treesitter",
         lazy = false,
@@ -241,9 +225,7 @@ return {
                 group = group,
                 callback = function(args)
                     local buf = args.buf
-                    if not pcall(vim.treesitter.start, buf) then
-                        return
-                    end
+                    if not pcall(vim.treesitter.start, buf) then return end
                     vim.bo[buf].indentexpr =
                         "v:lua.require'nvim-treesitter'.indentexpr()"
                 end,

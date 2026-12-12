@@ -26,20 +26,20 @@ vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = ""
-vim.opt.scrolloff = 8          -- Min lines to keep above/below cursor
-vim.opt.sidescrolloff = 8      -- Min columns to keep left/right of cursor when wrap is off
-vim.opt.laststatus = 3         -- Global statusline
-vim.opt.ruler = true           -- Show cursor position
-vim.opt.showmode = false       -- Don't show -- INSERT -- etc.
-vim.opt.showcmd = false        -- Hide partial command in last line
+vim.opt.scrolloff = 8 -- Min lines to keep above/below cursor
+vim.opt.sidescrolloff = 8 -- Min columns to keep left/right of cursor when wrap is off
+vim.opt.laststatus = 3 -- Global statusline
+vim.opt.ruler = true -- Show cursor position
+vim.opt.showmode = false -- Don't show -- INSERT -- etc.
+vim.opt.showcmd = false -- Hide partial command in last line
 
 -- Highlight current line number
 vim.api.nvim_set_hl(0, "CursorLineNr", { link = "DiagnosticWarn", bold = true })
 
 -- ──── Timing ──────────────────────────────────────────────────────────────────
 
-vim.opt.updatetime = 300       -- Faster swap write & CursorHold trigger
-vim.opt.timeoutlen = 200       -- Time to wait for mapped sequence (ms)
+vim.opt.updatetime = 300 -- Faster swap write & CursorHold trigger
+vim.opt.timeoutlen = 200 -- Time to wait for mapped sequence (ms)
 
 -- ──── Wrapping & Movement ─────────────────────────────────────────────────────
 
@@ -49,7 +49,7 @@ vim.opt.linebreak = true
 -- ──── Filetypes & Encoding ────────────────────────────────────────────────────
 
 vim.opt.encoding = "utf8"
-vim.opt.confirm = true         -- Ask to save on quit with unsaved changes
+vim.opt.confirm = true -- Ask to save on quit with unsaved changes
 
 -- ──── Interpreter & Shell ─────────────────────────────────────────────────────
 
@@ -78,14 +78,14 @@ vim.opt.hlsearch = false
 
 -- ──── Window Splits ───────────────────────────────────────────────────────────
 
-vim.opt.splitright = true      -- Horizontal splits go right
-vim.opt.splitbelow = true      -- Vertical splits go below
+vim.opt.splitright = true -- Horizontal splits go right
+vim.opt.splitbelow = true -- Vertical splits go below
 
 -- ──── Backup & Undo ────────────────────────────────────────────────────────────
 
 vim.opt.swapfile = false
 vim.opt.writebackup = false
-vim.opt.undofile = true        -- Persistent undo
+vim.opt.undofile = true -- Persistent undo
 
 -- ──── Appearance & Theme ──────────────────────────────────────────────────────
 
@@ -96,11 +96,11 @@ vim.opt.guifont = "monospace:h17"
 
 -- ──── Whitespace & Indentation ────────────────────────────────────────────────
 
-vim.opt.expandtab = true       -- Use spaces instead of tabs
-vim.opt.shiftwidth = 4         -- Indent width
+vim.opt.expandtab = true -- Use spaces instead of tabs
+vim.opt.shiftwidth = 4 -- Indent width
 vim.opt.softtabstop = 4
-vim.opt.tabstop = 4            -- Visual tab width
-vim.opt.iskeyword:append("-")  -- Treat words with `-` as single words
+vim.opt.tabstop = 4 -- Visual tab width
+vim.opt.iskeyword:append("-") -- Treat words with `-` as single words
 
 -- ──── Listchars (visible whitespace) ──────────────────────────────────────────
 
@@ -115,7 +115,7 @@ vim.opt.listchars:append("precedes:<")
 
 -- ──── UI Helpers ──────────────────────────────────────────────────────────────
 
-vim.opt.pumheight = 10         -- Popup menu max height
+vim.opt.pumheight = 10 -- Popup menu max height
 vim.opt.fillchars:append({ eob = " " }) -- Remove `~` from empty lines
-vim.opt.shortmess:append("c")  -- Hide completion messages
+vim.opt.shortmess:append("c") -- Hide completion messages
 vim.opt.formatoptions:remove({ "c", "r", "o" }) -- Disable auto comment continuation

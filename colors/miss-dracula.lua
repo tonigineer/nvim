@@ -88,9 +88,21 @@ for mode, color in pairs({
 end
 
 statusline_groups = vim.tbl_extend("error", statusline_groups, {
-    StatuslineItalic = { fg = colors.grey, bg = colors.transparent_black, italic = true },
-    StatuslineSpinner = { fg = colors.bright_green, bg = colors.transparent_black, bold = true },
-    StatuslineTitle = { fg = colors.bright_white, bg = colors.transparent_black, bold = true },
+    StatuslineItalic = {
+        fg = colors.grey,
+        bg = colors.transparent_black,
+        italic = true,
+    },
+    StatuslineSpinner = {
+        fg = colors.bright_green,
+        bg = colors.transparent_black,
+        bold = true,
+    },
+    StatuslineTitle = {
+        fg = colors.bright_white,
+        bg = colors.transparent_black,
+        bold = true,
+    },
 })
 
 ---@type table<string, vim.api.keyset.highlight>
@@ -259,10 +271,22 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     DiagnosticUnderlineInfo = { undercurl = true, sp = colors.cyan },
     DiagnosticUnderlineWarn = { undercurl = true, sp = colors.yellow },
     DiagnosticUnnecessary = { fg = colors.grey, italic = true },
-    DiagnosticVirtualTextError = { fg = colors.red, bg = colors.transparent_red },
-    DiagnosticVirtualTextHint = { fg = colors.cyan, bg = colors.transparent_blue },
-    DiagnosticVirtualTextInfo = { fg = colors.cyan, bg = colors.transparent_blue },
-    DiagnosticVirtualTextWarn = { fg = colors.yellow, bg = colors.transparent_yellow },
+    DiagnosticVirtualTextError = {
+        fg = colors.red,
+        bg = colors.transparent_red,
+    },
+    DiagnosticVirtualTextHint = {
+        fg = colors.cyan,
+        bg = colors.transparent_blue,
+    },
+    DiagnosticVirtualTextInfo = {
+        fg = colors.cyan,
+        bg = colors.transparent_blue,
+    },
+    DiagnosticVirtualTextWarn = {
+        fg = colors.yellow,
+        bg = colors.transparent_yellow,
+    },
     DiagnosticWarn = { fg = colors.yellow },
     LspCodeLens = { fg = colors.cyan, underline = true },
     LspFloatWinBorder = { fg = colors.comment },
@@ -270,7 +294,11 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     LspReferenceRead = { bg = colors.transparent_blue },
     LspReferenceText = {},
     LspReferenceWrite = { bg = colors.transparent_red },
-    LspSignatureActiveParameter = { bold = true, underline = true, sp = colors.fg },
+    LspSignatureActiveParameter = {
+        bold = true,
+        underline = true,
+        sp = colors.fg,
+    },
 
     -- Completions
     BlinkCmpKindClass = { link = "@type" },
@@ -312,7 +340,11 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     DiffAdd = { fg = colors.green, bg = colors.transparent_green },
     DiffChange = { fg = colors.white, bg = colors.transparent_yellow },
     DiffDelete = { fg = colors.red, bg = colors.transparent_red },
-    DiffText = { fg = colors.orange, bg = colors.transparent_yellow, bold = true },
+    DiffText = {
+        fg = colors.orange,
+        bg = colors.transparent_yellow,
+        bold = true,
+    },
     DiffviewFolderSign = { fg = colors.cyan },
     DiffviewNonText = { fg = colors.lilac },
     diffAdded = { fg = colors.bright_green, bold = true },
@@ -327,7 +359,11 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     -- Winbar
     WinBar = { fg = colors.fg, bg = colors.transparent_black },
     WinBarNC = { bg = colors.transparent_black },
-    WinBarDir = { fg = colors.bright_magenta, bg = colors.transparent_black, italic = true },
+    WinBarDir = {
+        fg = colors.bright_magenta,
+        bg = colors.transparent_black,
+        italic = true,
+    },
     WinBarSeparator = { fg = colors.green, bg = colors.transparent_black },
 
     -- Quickfix
@@ -346,7 +382,11 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     NvimGitLinkerHighlightTextObject = { link = "Visual" },
 
     -- Bufferline
-    BufferLineBufferSelected = { bg = colors.bg, underline = true, sp = colors.purple },
+    BufferLineBufferSelected = {
+        bg = colors.bg,
+        underline = true,
+        sp = colors.purple,
+    },
     BufferLineFill = { bg = colors.bg },
     TabLine = { fg = colors.comment, bg = colors.bg },
     TabLineFill = { bg = colors.bg },
@@ -385,7 +425,11 @@ local groups = vim.tbl_extend("error", statusline_groups, {
     OverseerComponent = { link = "@keyword" },
 
     -- Links
-    HighlightUrl = { underline = true, fg = colors.neon_cyan, sp = colors.neon_cyan },
+    HighlightUrl = {
+        underline = true,
+        fg = colors.neon_cyan,
+        sp = colors.neon_cyan,
+    },
 
     -- CodeCompanion
     CodeCompanionInlineDiffHint = { link = "LspCodeLens" },

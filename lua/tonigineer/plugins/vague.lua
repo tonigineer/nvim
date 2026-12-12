@@ -6,7 +6,7 @@ return {
         require("vague").setup({
             on_highlights = function(hl, colors)
                 -- ——— Command line / message area —————————————————————————————————————
-                hl.MsgArea = { fg = colors.comment, }
+                hl.MsgArea = { fg = colors.comment }
 
                 -- ——— Git signs (add / change / delete) ———————————————————————————————
                 hl.GitSignsAdd = { fg = colors.plus }

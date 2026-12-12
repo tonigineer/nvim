@@ -141,6 +141,7 @@ return {
             cell = "padded",
             padding = 1,
             min_width = 0,
+            -- stylua: ignore
             border = {
                 "┌", "┬", "┐",
                 "├", "┼", "┤",
@@ -153,6 +154,7 @@ return {
             row = "RenderMarkdownTableRow",
             filler = "RenderMarkdownTableFill",
         },
+        -- stylua: ignore
         callout = {
             note       = { raw = "[!NOTE]",      rendered = "󰋽 Note",      highlight = "RenderMarkdownInfo",    category = "github" },
             tip        = { raw = "[!TIP]",       rendered = "󰌶 Tip",       highlight = "RenderMarkdownSuccess", category = "github" },
@@ -199,6 +201,7 @@ return {
                 body = function() return nil end,
                 highlight = "RenderMarkdownWikiLink",
             },
+            -- stylua: ignore
             custom = {
                 web           = { pattern = "^http",              icon = "󰖟 " },
                 discord       = { pattern = "discord%.com",       icon = "󰙯 " },

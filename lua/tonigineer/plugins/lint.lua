@@ -17,15 +17,14 @@ return {
             zsh = { "shellcheck" },
         }
 
-        local lint_augroup = vim.api.nvim_create_augroup("tonigineer-lint", { clear = true })
+        local lint_augroup =
+            vim.api.nvim_create_augroup("tonigineer-lint", { clear = true })
 
         -- ──── Lint on Save ──────────────────────────────────────────────────────────
 
         vim.api.nvim_create_autocmd({ "BufWritePost" }, {
             group = lint_augroup,
-            callback = function()
-                lint.try_lint()
-            end,
+            callback = function() lint.try_lint() end,
         })
     end,
 }

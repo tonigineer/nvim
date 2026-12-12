@@ -238,9 +238,7 @@ M.minifiles = {
 M.markdown = {
     {
         "<leader>tm",
-        function()
-            require("render-markdown").toggle()
-        end,
+        function() require("render-markdown").toggle() end,
         desc = "Toggle markdown render",
     },
 }

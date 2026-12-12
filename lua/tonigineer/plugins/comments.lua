@@ -19,9 +19,9 @@ return {
             },
             PERF = {
                 icon = " ",
+                NOTE = { icon = " ", color = "hint", alt = { "INFO" } },
                 alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE" },
             },
-            NOTE = { icon = " ", color = "hint", alt = { "INFO" } },
             TEST = {
                 icon = "⏲ ",
                 color = "test",
