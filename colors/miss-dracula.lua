@@ -1,4 +1,5 @@
--- SOURCE: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/colors/miss-dracula.lua
+-- The scheme comes from MariaSolOs's dotfiles:
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/colors/miss-dracula.lua
 
 vim.cmd.highlight("clear")
 if vim.fn.exists("syntax_on") then vim.cmd.syntax("reset") end
@@ -6,7 +7,7 @@ if vim.fn.exists("syntax_on") then vim.cmd.syntax("reset") end
 vim.o.termguicolors = true
 vim.g.colors_name = "miss-dracula"
 
--- ──── Palette ─────────────────────────────────────────────────────────────────
+-- ── Palette ──────────────────────────────────────────────────────────────────
 
 local colors = {
     bg = "#0E1419",
@@ -45,7 +46,7 @@ local colors = {
     yellow = "#E8EDA2",
 }
 
--- ──── Terminal Colors ─────────────────────────────────────────────────────────
+-- ── Terminal colors ──────────────────────────────────────────────────────────
 
 for i = 0, 15 do
     local color_map = {
@@ -70,6 +71,8 @@ for i = 0, 15 do
 end
 vim.g.terminal_color_background = colors.bg
 vim.g.terminal_color_foreground = colors.fg
+
+-- ── Highlight groups ─────────────────────────────────────────────────────────
 
 ---@type table<string, vim.api.keyset.highlight>
 local statusline_groups = {}

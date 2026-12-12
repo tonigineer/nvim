@@ -1,5 +1,5 @@
 return {
-    -- ——— Lua development —————————————————————————————————————————————————————
+    -- ── Lua development ──────────────────────────────────────────────────────
     {
         "folke/lazydev.nvim",
         ft = "lua",
@@ -10,7 +10,7 @@ return {
         },
     },
 
-    -- ——— Mason ———————————————————————————————————————————————————————————————
+    -- ── Mason ────────────────────────────────────────────────────────────────
     {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
         dependencies = {
@@ -45,13 +45,13 @@ return {
                 "prettier",
                 "shfmt",
 
-                -- Linters (bashls runs shellcheck itself)
+                -- Linters. bashls runs shellcheck itself.
                 "shellcheck",
             },
         },
     },
 
-    -- ——— LSP —————————————————————————————————————————————————————————————————
+    -- ── LSP ──────────────────────────────────────────────────────────────────
     {
         "neovim/nvim-lspconfig",
         dependencies = { "saghen/blink.cmp" },
@@ -84,7 +84,7 @@ return {
         end,
     },
 
-    -- ——— Formatting ——————————————————————————————————————————————————————————
+    -- ── Formatting ───────────────────────────────────────────────────────────
     {
         "stevearc/conform.nvim",
         event = "BufWritePre",
@@ -111,7 +111,7 @@ return {
         },
     },
 
-    -- ——— Completion ——————————————————————————————————————————————————————————
+    -- ── Completion ───────────────────────────────────────────────────────────
     {
         "saghen/blink.cmp",
         event = "VimEnter",
@@ -137,7 +137,7 @@ return {
         },
     },
 
-    -- ——— Treesitter ——————————————————————————————————————————————————————————
+    -- ── Tree-sitter ──────────────────────────────────────────────────────────
     {
         "nvim-treesitter/nvim-treesitter",
         lazy = false,

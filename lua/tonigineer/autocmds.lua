@@ -1,7 +1,7 @@
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
--- ──── UI HELPERS ──────────────────────────────────────────────────────────────
+-- ── UI helpers ───────────────────────────────────────────────────────────────
 
 autocmd("FileType", {
     pattern = {
@@ -48,15 +48,20 @@ autocmd("TextYankPost", {
     end,
 })
 
--- ──── COLORSHEME WORKAROUND ───────────────────────────────────────────────────
+-- ── Colorscheme workaround ───────────────────────────────────────────────────
 
+-- Applying the colorscheme again once startup is over clears every highlight
+-- set before it, such as telescope's TelescopeSelection and set.lua's
+-- CursorLineNr, so that the scheme's own colors win. An override meant to last
+-- belongs in the scheme's setup or in a ColorScheme autocommand. The scheme
+-- named here is the one set.lua sets, and changes with it.
 autocmd("User", {
     pattern = "VeryLazy",
     once = true,
     command = "colorscheme vague",
 })
 
--- ──── CURSOR RESTORATION ──────────────────────────────────────────────────────
+-- ── Cursor restoration ───────────────────────────────────────────────────────
 
 autocmd("BufReadPost", {
     callback = function()
@@ -71,7 +76,7 @@ autocmd("BufReadPost", {
     end,
 })
 
--- ──── LSP ─────────────────────────────────────────────────────────────────────
+-- ── LSP ──────────────────────────────────────────────────────────────────────
 
 autocmd("LspAttach", {
     group = augroup("tonigineer-lsp-attach", { clear = true }),

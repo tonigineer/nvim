@@ -1,16 +1,10 @@
 return {
-    -- ——— Git —————————————————————————————————————————————————————————————————
+    -- ── Git ──────────────────────────────────────────────────────────────────
     {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
             signs = {
-                -- add = { text = "⊕" },
-                -- change = { text = "◍" },
-                -- delete = { text = "⊖" },
-                -- topdelete = { text = "⊖" },
-                -- changedelete = { text = "◌" },
-                -- untracked = { text = "○" },
                 add = { text = "▎" },
                 change = { text = "▎" },
                 delete = { text = "_" },
@@ -21,7 +15,7 @@ return {
         },
     },
 
-    -- ——— Which-key ———————————————————————————————————————————————————————————
+    -- ── which-key ────────────────────────────────────────────────────────────
     {
         "folke/which-key.nvim",
         event = "VimEnter",
@@ -67,7 +61,7 @@ return {
         },
     },
 
-    -- ——— Telescope ———————————————————————————————————————————————————————————
+    -- ── Telescope ────────────────────────────────────────────────────────────
     {
         "nvim-telescope/telescope.nvim",
         event = "VimEnter",

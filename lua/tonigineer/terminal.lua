@@ -3,8 +3,8 @@ local M = {}
 -- ── Terminal ─────────────────────────────────────────────────────────────────
 
 -- The one terminal <C-\> shows and hides. Hiding its window keeps the shell
--- running; once the shell exits, Neovim's TermClose default deletes the buffer
--- and the next toggle starts a new one.
+-- running. Once the shell exits without an error, Neovim's TermClose default
+-- deletes the buffer, and the next toggle starts a new one.
 local terminal = {}
 
 function M.toggle()

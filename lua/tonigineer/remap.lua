@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 local M = {}
 
--- ──── General Keymaps ─────────────────────────────────────────────────────────
+-- ── General ──────────────────────────────────────────────────────────────────
 
 map({ "n", "v" }, "<C-s>", ":w!<Return>", { desc = "Save buffer" })
 map("i", "<C-s>", "<ESC>:w!<Return>", { desc = "Save buffer" })
@@ -26,14 +26,14 @@ map("n", "J", ":move +1<CR>", { desc = "Move line down" })
 map("v", "K", ":move '<-2<CR>gv=gv", { desc = "Move lines up" })
 map("v", "J", ":move '>+1<CR>gv=gv", { desc = "Move lines down" })
 
--- ──── Comments ────────────────────────────────────────────────────────────────
+-- ── Comments ─────────────────────────────────────────────────────────────────
 
 -- Neovim comments through its default mappings gc and gcc, so these remap.
 map("n", "<C-/>", "gcc", { remap = true, desc = "Toggle comment line" })
 map("x", "<C-/>", "gc", { remap = true, desc = "Toggle comment" })
 map("o", "<C-/>", "gc", { remap = true, desc = "Comment textobject" })
 
--- ──── Markdown Render Toggle ──────────────────────────────────────────────────
+-- ── Colorscheme picker ───────────────────────────────────────────────────────
 
 map(
     "n",
@@ -44,7 +44,7 @@ map(
     { desc = "Pick colorscheme" }
 )
 
--- ──── Rename With LSP Fallback to Substitute ──────────────────────────────────
+-- ── Rename through LSP or substitute ─────────────────────────────────────────
 
 map("n", "<leader>r", function()
     local function can_rename()
@@ -75,7 +75,7 @@ map("n", "<leader>r", function()
     end
 end, { desc = "Rename" })
 
--- ──── Terminal ────────────────────────────────────────────────────────────────
+-- ── Terminal ─────────────────────────────────────────────────────────────────
 
 map(
     { "n", "i", "t" },
@@ -90,7 +90,7 @@ map(
     { desc = "Lazygit" }
 )
 
--- ──── Telescope Keymaps (for lazy.nvim keys spec) ─────────────────────────────
+-- ── Telescope keys for lazy.nvim ─────────────────────────────────────────────
 
 M.telescope = {
     {
@@ -151,7 +151,7 @@ M.telescope = {
     },
 }
 
--- ──── LSP Buffer-local Keymaps (called from LspAttach autocmd) ────────────────
+-- ── Buffer-local LSP keymaps ─────────────────────────────────────────────────
 
 function M.lsp_attach(event)
     require("which-key").add({
@@ -221,7 +221,7 @@ function M.lsp_attach(event)
     )
 end
 
--- ──── Plugin Lazy Key Specs ───────────────────────────────────────────────────
+-- ── Other plugins' keys for lazy.nvim ────────────────────────────────────────
 
 M.conform = {
     {
