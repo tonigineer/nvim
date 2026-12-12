@@ -11,7 +11,6 @@ vim.cmd.colorscheme("vague")
 -- Fix: vague theme doesn't define FloatBorder, causing two-tone float backgrounds.
 -- Link FloatBorder to NormalFloat so borders share the same background.
 vim.api.nvim_set_hl(0, "FloatBorder", { link = "NormalFloat" })
--- vim.cmd.colorscheme("rose-pine-moon")
 
 -- ──── Providers (disable unused ones for faster :checkhealth) ──────────────────
 

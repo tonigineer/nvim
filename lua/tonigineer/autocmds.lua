@@ -14,7 +14,6 @@ autocmd("FileType", {
         "lazy",
         "mason",
         "notify",
-        "toggleterm",
         "lazyterm",
     },
     callback = function()
@@ -22,6 +21,12 @@ autocmd("FileType", {
         vim.opt_local.number = false
         vim.opt_local.relativenumber = false
     end,
+})
+
+-- A terminal has no filetype for the list above; Neovim's own TermOpen
+-- default already turns its numbers off.
+autocmd("TermOpen", {
+    callback = function(args) vim.b[args.buf].miniindentscope_disable = true end,
 })
 
 autocmd("FileType", {
@@ -33,6 +38,13 @@ autocmd("FileType", {
             MiniFiles.close,
             { buffer = args.buf, silent = true }
         )
+    end,
+})
+
+autocmd("TextYankPost", {
+    group = augroup("tonigineer-highlight-yank", { clear = true }),
+    callback = function()
+        vim.hl.hl_op({ higroup = "IncSearch", timeout = 1000 })
     end,
 })
 
@@ -59,9 +71,27 @@ autocmd("BufReadPost", {
     end,
 })
 
--- ──── LSP ATTACH ──────────────────────────────────────────────────────────────
+-- ──── LSP ─────────────────────────────────────────────────────────────────────
 
 autocmd("LspAttach", {
     group = augroup("tonigineer-lsp-attach", { clear = true }),
     callback = require("tonigineer.remap").lsp_attach,
+})
+
+-- Only work-done progress has a message to show: partial-result progress
+-- carries result data instead, and fires without a pattern.
+autocmd("LspProgress", {
+    group = augroup("tonigineer-lsp-progress", { clear = true }),
+    pattern = { "begin", "report", "end" },
+    callback = function(event)
+        local value = event.data.params.value
+        vim.api.nvim_echo({ { value.message or "done" } }, false, {
+            id = "lsp." .. event.data.params.token,
+            kind = "progress",
+            source = "vim.lsp",
+            title = value.title,
+            status = value.kind ~= "end" and "running" or "success",
+            percent = value.percentage,
+        })
+    end,
 })

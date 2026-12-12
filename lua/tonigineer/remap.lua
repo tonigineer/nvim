@@ -26,20 +26,12 @@ map("n", "J", ":move +1<CR>", { desc = "Move line down" })
 map("v", "K", ":move '<-2<CR>gv=gv", { desc = "Move lines up" })
 map("v", "J", ":move '>+1<CR>gv=gv", { desc = "Move lines down" })
 
--- ──── Todo Comments ───────────────────────────────────────────────────────────
+-- ──── Comments ────────────────────────────────────────────────────────────────
 
-map(
-    "n",
-    "]t",
-    function() require("todo-comments").jump_next() end,
-    { desc = "Next todo comment" }
-)
-map(
-    "n",
-    "[t",
-    function() require("todo-comments").jump_prev() end,
-    { desc = "Previous todo comment" }
-)
+-- Neovim comments through its default mappings gc and gcc, so these remap.
+map("n", "<C-/>", "gcc", { remap = true, desc = "Toggle comment line" })
+map("x", "<C-/>", "gc", { remap = true, desc = "Toggle comment" })
+map("o", "<C-/>", "gc", { remap = true, desc = "Comment textobject" })
 
 -- ──── Markdown Render Toggle ──────────────────────────────────────────────────
 
@@ -82,6 +74,21 @@ map("n", "<leader>r", function()
         prefill_substitute()
     end
 end, { desc = "Rename" })
+
+-- ──── Terminal ────────────────────────────────────────────────────────────────
+
+map(
+    { "n", "i", "t" },
+    "<C-\\>",
+    function() require("tonigineer.terminal").toggle() end,
+    { desc = "Toggle terminal" }
+)
+map(
+    "n",
+    "<leader>G",
+    function() require("tonigineer.terminal").lazygit() end,
+    { desc = "Lazygit" }
+)
 
 -- ──── Telescope Keymaps (for lazy.nvim keys spec) ─────────────────────────────
 
@@ -225,10 +232,6 @@ M.conform = {
         mode = "",
         desc = "Format",
     },
-}
-
-M.lazygit = {
-    { "<leader>G", "<cmd>LazyGit<cr>", desc = "Lazygit" },
 }
 
 M.minifiles = {

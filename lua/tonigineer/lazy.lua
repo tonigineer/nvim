@@ -31,7 +31,7 @@ require("lazy").setup({
         { import = "tonigineer.plugins" },
     },
     change_detection = { notify = false },
-    install = { colorscheme = { "rosepine" } },
+    install = { colorscheme = { "vague" } },
     checker = { enabled = true },
     performance = {
         rtp = {
