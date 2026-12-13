@@ -1,20 +1,10 @@
+-- The theme at startup, as colorscheme.lua names it, which also holds the
+-- config's own colors for it. lazy.nvim loads it on :colorscheme.
 return {
     "vague-theme/vague.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     config = function()
         require("vague").setup({
-            on_highlights = function(hl, colors)
-                hl.MsgArea = { fg = colors.comment }
-
-                hl.GitSignsAdd = { fg = colors.plus }
-                hl.GitSignsChange = { fg = colors.delta }
-                hl.GitSignsChangedelete = { fg = colors.delta }
-                hl.GitSignsDelete = { fg = colors.error }
-                hl.GitSignsTopdelete = { fg = colors.error }
-                hl.GitSignsUntracked = { fg = colors.plus }
-            end,
-            transparent = true,
             bold = true,
             italic = true,
             style = {

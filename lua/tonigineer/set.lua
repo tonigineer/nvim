@@ -4,13 +4,7 @@
 
 -- ── Colorscheme ──────────────────────────────────────────────────────────────
 
--- The VeryLazy autocommand in autocmds.lua applies the colorscheme again, so a
--- switch changes it there too.
-vim.cmd.colorscheme("vague")
-
--- vague defines no FloatBorder, so borders keep Neovim's default, which is this
--- same link to NormalFloat.
-vim.api.nvim_set_hl(0, "FloatBorder", { link = "NormalFloat" })
+require("tonigineer.colorscheme").setup()
 
 -- ── Providers ────────────────────────────────────────────────────────────────
 
@@ -33,8 +27,6 @@ vim.opt.laststatus = 3
 vim.opt.ruler = true
 vim.opt.showmode = false -- lualine.nvim shows the mode.
 vim.opt.showcmd = false
-
-vim.api.nvim_set_hl(0, "CursorLineNr", { link = "DiagnosticWarn", bold = true })
 
 -- ── Timing ───────────────────────────────────────────────────────────────────
 

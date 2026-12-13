@@ -52,4 +52,4 @@ Neovim starts with [vague.nvim](https://github.com/vague-theme/vague.nvim). `<le
 
 Whenever caelestia writes `scheme.json`, every running Neovim switches to `m3scheme` with the new colors, whichever colorscheme it had.
 
-To start with another colorscheme, change it in `lua/tonigineer/set.lua` and in the `VeryLazy` autocommand in `lua/tonigineer/autocmds.lua`, which applies it again once startup is over.
+To start with another colorscheme, change `M.default` in `lua/tonigineer/colorscheme.lua`.

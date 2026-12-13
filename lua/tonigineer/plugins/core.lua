@@ -109,13 +109,6 @@ return {
                 },
             })
 
-            vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
-            vim.api.nvim_set_hl(0, "TelescopeSelection", {
-                bg = "none",
-                fg = "#FFFFFF",
-                underline = false,
-            })
-
             pcall(telescope.load_extension, "fzf")
             pcall(telescope.load_extension, "ui-select")
         end,

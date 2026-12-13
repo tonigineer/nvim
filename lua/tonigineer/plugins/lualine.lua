@@ -9,6 +9,10 @@ end
 return {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
+    -- The diff component takes its colors from gitsigns' groups when it starts
+    -- and on every :colorscheme, and uses colors of its own while gitsigns
+    -- hasn't defined them, as on a start without a file, before BufReadPre.
+    dependencies = { "lewis6991/gitsigns.nvim" },
     init = function()
         vim.g.lualine_laststatus = vim.o.laststatus
         if vim.fn.argc(-1) > 0 then

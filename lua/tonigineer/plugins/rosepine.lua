@@ -1,5 +1,6 @@
--- A theme to pick, not the one at startup, which is vague. lazy.nvim loads it
--- on :colorscheme, and telescope's colorscheme picker lists it unloaded.
+-- A theme to pick, not the one at startup, which colorscheme.lua names.
+-- lazy.nvim loads it on :colorscheme, and telescope's colorscheme picker lists
+-- it unloaded.
 return {
     "rose-pine/neovim",
     name = "rose-pine",
