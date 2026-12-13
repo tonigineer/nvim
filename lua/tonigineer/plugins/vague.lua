@@ -91,8 +91,8 @@ return {
         -- ColorScheme.
         --
         -- telescope's selection and render-markdown's headings are tuned for
-        -- vague's dark, transparent look: white selection text would vanish on
-        -- a light scheme.
+        -- vague's dark look: white selection text would vanish on a light
+        -- scheme.
         require("tonigineer.colorscheme").overrides.vague = function()
             return {
                 MsgArea = { fg = require("vague").get_palette().comment },

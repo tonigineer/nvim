@@ -80,10 +80,10 @@ for _, name in ipairs({
     panels[name] = true
 end
 
--- Every scheme gives up its background, even one whose look doesn't match the
--- terminal's, such as vague on a light terminal or rose-pine-dawn on a dark
--- one, where its text is then hard to read: the user wants the terminal's
--- color throughout. A check against 'background' couldn't tell the terminal's
+-- No scheme is spared for a look that doesn't match the terminal's, such as
+-- vague on a light terminal or rose-pine-dawn on a dark one, where its text is
+-- then hard to read: turning M.terminal_background off is the way back to its
+-- own background. A check against 'background' couldn't tell the terminal's
 -- look anyway, since most light schemes set it while they load.
 local function clear_backgrounds()
     local editor = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
