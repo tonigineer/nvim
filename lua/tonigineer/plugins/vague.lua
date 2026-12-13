@@ -1,5 +1,6 @@
--- The theme at startup, as colorscheme.lua names it, which also holds the
--- config's own colors for it. lazy.nvim loads it on :colorscheme.
+-- The theme at startup, which colorscheme.lua names and where the config's own
+-- colors for it live. lazy.nvim loads it on :colorscheme, so it takes neither
+-- lazy = false nor the priority of lazy.nvim's example for a main colorscheme.
 return {
     "vague-theme/vague.nvim",
     lazy = true,

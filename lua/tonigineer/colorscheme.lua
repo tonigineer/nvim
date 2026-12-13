@@ -2,9 +2,9 @@ local M = {}
 
 -- ── Default ──────────────────────────────────────────────────────────────────
 
--- The colorscheme at startup. lazy.lua reads it before lazy.nvim's setup, for
--- the first start's install window, so this module requires no plugin when it
--- loads.
+-- lazy.lua reads this before lazy.nvim's setup, as the colorscheme of the
+-- window in which lazy.nvim installs missing plugins at startup, so this
+-- module must require no plugin when it loads.
 M.default = "vague"
 
 -- ── Overrides ────────────────────────────────────────────────────────────────
@@ -111,9 +111,9 @@ local function clear_backgrounds()
             -- IncSearch, it stays.
             if hl.bg == editor and hl.fg == editor then hl.fg = nil end
             hl.bg = nil
-            -- A definition with default = true doesn't replace the one there
-            -- (:help nvim_set_hl), and lazy.nvim's load order leaves the flag
-            -- on some groups.
+            -- nvim_get_hl reports default = true for a group a plugin defined
+            -- that way, and setting it back with the flag would leave the old
+            -- definition in place (:help nvim_set_hl).
             hl.default = nil
             vim.api.nvim_set_hl(0, name, hl)
         end
