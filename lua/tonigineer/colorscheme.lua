@@ -19,6 +19,11 @@ M.overrides = {}
 
 -- ── Terminal background ──────────────────────────────────────────────────────
 
+-- On, every scheme shows the terminal's background in place of its own window,
+-- float, bar and menu backgrounds. Off, each keeps its own, as it ships.
+-- <leader>tb switches it for the session.
+M.terminal_background = true
+
 -- The window, float, bar and menu groups whose background goes, so that the
 -- terminal's shows. They are the eight groups vague's transparent mode clears
 -- (vague/groups/common.lua), and those other schemes, such as rose-pine and
@@ -121,6 +126,15 @@ local function apply_overrides()
     end
 end
 
+-- Once cleared, a scheme's own backgrounds exist nowhere but in the scheme, so
+-- loading it again is the one way back to them, and turning the rule on takes
+-- the same path. Without a scheme, as after E185 at startup, only the setting
+-- changes.
+function M.toggle_terminal_background()
+    M.terminal_background = not M.terminal_background
+    if scheme then vim.cmd.colorscheme(scheme) end
+end
+
 function M.setup()
     local group =
         vim.api.nvim_create_augroup("tonigineer-colorscheme", { clear = true })
@@ -128,7 +142,7 @@ function M.setup()
         group = group,
         callback = function(args)
             scheme = args.match
-            clear_backgrounds()
+            if M.terminal_background then clear_backgrounds() end
             apply_overrides()
         end,
     })
