@@ -26,8 +26,8 @@ M.terminal_background = true
 
 -- The window, float, bar and menu groups whose background goes, so that the
 -- terminal's shows. They are the eight groups vague's transparent mode clears
--- (vague/groups/common.lua), and those other schemes, such as rose-pine and
--- miss-dracula, paint in a panel color rather than in Normal's.
+-- (vague/groups/common.lua), and those other schemes, such as rose-pine,
+-- paint in a panel color rather than in Normal's.
 local panels = {}
 for _, name in ipairs({
     "Normal",
