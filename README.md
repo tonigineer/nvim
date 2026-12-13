@@ -1,47 +1,19 @@
-# Neovim Configuration
+# Neovim configuration
 
-Noteable features: [LSP](https://github.com/neovim/nvim-lspconfig), [DAP](https://github.com/mfussenegger/nvim-dap), [which-key](https://github.com/folke/which-key.nvim), [toogleterm](https://github.com/akinsho/toggleterm.nvim), [lazygit](https://github.com/kdheepak/lazygit.nvim)
-
-## Dependencies
-
-```sh
-sudo pacman -S --needed \
-  fd ripgrep zip npm python-pip luarocks python-neovim-git
-```
+A configuration for Neovim 0.13 on [lazy.nvim](https://github.com/folke/lazy.nvim). The leader key is Space.
 
 ## Installation
 
-To install the necessary dependencies and clone the configuration repository, follow
-these steps:
+1. Install Neovim 0.13 or later, a [Nerd Font](https://www.nerdfonts.com/) for the terminal, and the programs the plugins call. On Arch Linux:
 
-```sh
-git clone https://github.com/tonigineer/nvim.git ~/.config/nvim
-```
+   ```sh
+   sudo pacman -S --needed \
+     git fd ripgrep make gcc unzip npm python-pip python-pynvim \
+     tree-sitter-cli lazygit
+   ```
 
-## Health check
+2. Clone the repository into Neovim's config folder:
 
-Some plugins require the Tree-sitter CLI.
-
-```sh
-rustup default stable
-cargo install tree-sitter-cli
-```
-
-## Colorscheme
-
-The colorscheme is set to `:colorscheme m3scheme`, which hot-reloads colors from
-[Caelestia-Cli](https://github.com/caelestia-dots/cli) at:
-
-```sh
-~/.local/state/caelestia/scheme.json
-```
-
-To switch the colorscheme, change it in `set.lua` and uncomment the workaround
-in `init.lua` as shown below.
-
-```sh
-~/.config/nvim/lua/tonigineer
-├─ init.lua
-├─ set.lua
-└─ colors/m3scheme.lua
-```
+   ```sh
+   git clone https://github.com/tonigineer/nvim.git ~/.config/nvim
+   ```

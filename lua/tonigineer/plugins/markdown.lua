@@ -141,6 +141,7 @@ return {
             cell = "padded",
             padding = 1,
             min_width = 0,
+            -- stylua: ignore
             border = {
                 "┌", "┬", "┐",
                 "├", "┼", "┤",
@@ -153,6 +154,7 @@ return {
             row = "RenderMarkdownTableRow",
             filler = "RenderMarkdownTableFill",
         },
+        -- stylua: ignore
         callout = {
             note       = { raw = "[!NOTE]",      rendered = "󰋽 Note",      highlight = "RenderMarkdownInfo",    category = "github" },
             tip        = { raw = "[!TIP]",       rendered = "󰌶 Tip",       highlight = "RenderMarkdownSuccess", category = "github" },
@@ -199,6 +201,7 @@ return {
                 body = function() return nil end,
                 highlight = "RenderMarkdownWikiLink",
             },
+            -- stylua: ignore
             custom = {
                 web           = { pattern = "^http",              icon = "󰖟 " },
                 discord       = { pattern = "discord%.com",       icon = "󰙯 " },
@@ -226,27 +229,4 @@ return {
             highlight = "RenderMarkdownIndent",
         },
     },
-    config = function(_, opts)
-        require("render-markdown").setup(opts)
-
-        local map = vim.api.nvim_set_hl
-
-        -- ──── Heading Foregrounds ───────────────────────────────────────────────────
-
-        map(0, "RenderMarkdownH1", { fg = "#E5E5E5", bold = true })
-        map(0, "RenderMarkdownH2", { fg = "#D0D0D0", bold = true })
-        map(0, "RenderMarkdownH3", { fg = "#B8B8B8", bold = true })
-        map(0, "RenderMarkdownH4", { fg = "#A0A0A0", bold = true })
-        map(0, "RenderMarkdownH5", { fg = "#888888", bold = true })
-        map(0, "RenderMarkdownH6", { fg = "#707070", bold = true })
-
-        -- ──── Heading Backgrounds ───────────────────────────────────────────────────
-
-        map(0, "RenderMarkdownH1Bg", { bg = "#2A2A2A" })
-        map(0, "RenderMarkdownH2Bg", { bg = "#242424" })
-        map(0, "RenderMarkdownH3Bg", { bg = "#1E1E1E" })
-        map(0, "RenderMarkdownH4Bg", { bg = "#1A1A1A" })
-        map(0, "RenderMarkdownH5Bg", { bg = "#161616" })
-        map(0, "RenderMarkdownH6Bg", { bg = "#121212" })
-    end,
 }

@@ -10,4 +10,3 @@ return {
     filetypes = { "c", "cpp" },
     root_markers = { ".clangd" },
 }
-

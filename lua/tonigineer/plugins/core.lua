@@ -1,31 +1,21 @@
 return {
-    -- ——— Indentation —————————————————————————————————————————————————————————
-    "tpope/vim-sleuth",
-
-    -- ——— Git —————————————————————————————————————————————————————————————————
+    -- ── Git ──────────────────────────────────────────────────────────────────
     {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
             signs = {
-                -- add = { text = "⊕" },
-                -- change = { text = "◍" },
-                -- delete = { text = "⊖" },
-                -- topdelete = { text = "⊖" },
-                -- changedelete = { text = "◌" },
-                -- untracked = { text = "○" },
                 add = { text = "▎" },
                 change = { text = "▎" },
                 delete = { text = "_" },
                 topdelete = { text = "‾" },
                 changedelete = { text = "~" },
                 untracked = { text = "▎" },
-
             },
         },
     },
 
-    -- ——— Which-key ———————————————————————————————————————————————————————————
+    -- ── which-key ────────────────────────────────────────────────────────────
     {
         "folke/which-key.nvim",
         event = "VimEnter",
@@ -71,7 +61,7 @@ return {
         },
     },
 
-    -- ——— Telescope ———————————————————————————————————————————————————————————
+    -- ── Telescope ────────────────────────────────────────────────────────────
     {
         "nvim-telescope/telescope.nvim",
         event = "VimEnter",
@@ -80,9 +70,7 @@ return {
             {
                 "nvim-telescope/telescope-fzf-native.nvim",
                 build = "make",
-                cond = function()
-                    return vim.fn.executable("make") == 1
-                end,
+                cond = function() return vim.fn.executable("make") == 1 end,
             },
             "nvim-telescope/telescope-ui-select.nvim",
             { "nvim-tree/nvim-web-devicons", enabled = vim.g.have_nerd_font },
@@ -119,13 +107,6 @@ return {
                 extensions = {
                     ["ui-select"] = { themes.get_dropdown() },
                 },
-            })
-
-            vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
-            vim.api.nvim_set_hl(0, "TelescopeSelection", {
-                bg = "none",
-                fg = "#FFFFFF",
-                underline = false,
             })
 
             pcall(telescope.load_extension, "fzf")

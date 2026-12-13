@@ -1,22 +1,11 @@
+-- The theme at startup, which colorscheme.lua names and where the config's own
+-- colors for it live. lazy.nvim loads it on :colorscheme, so it takes neither
+-- lazy = false nor the priority of lazy.nvim's example for a main colorscheme.
 return {
     "vague-theme/vague.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     config = function()
         require("vague").setup({
-            on_highlights = function(hl, colors)
-                -- ——— Command line / message area —————————————————————————————————————
-                hl.MsgArea = { fg = colors.comment, }
-
-                -- ——— Git signs (add / change / delete) ———————————————————————————————
-                hl.GitSignsAdd = { fg = colors.plus }
-                hl.GitSignsChange = { fg = colors.delta }
-                hl.GitSignsChangedelete = { fg = colors.delta }
-                hl.GitSignsDelete = { fg = colors.error }
-                hl.GitSignsTopdelete = { fg = colors.error }
-                hl.GitSignsUntracked = { fg = colors.plus }
-            end,
-            transparent = true,
             bold = true,
             italic = true,
             style = {
