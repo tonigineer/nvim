@@ -9,33 +9,13 @@ M.default = "vague"
 
 -- ── Overrides ────────────────────────────────────────────────────────────────
 
--- The config's own colors, set after the scheme of that name loads, so that
--- they survive every :colorscheme, from the picker, its preview or a change of
--- 'background'. Each is a function so that it runs once the scheme's plugin
--- has loaded and can read its palette.
-M.overrides = {
-    -- telescope's selection and render-markdown's headings are tuned for
-    -- vague's dark, transparent look: white selection text would vanish on a
-    -- light scheme.
-    vague = function()
-        return {
-            MsgArea = { fg = require("vague").get_palette().comment },
-            TelescopeSelection = { fg = "#FFFFFF", bg = "none" },
-            RenderMarkdownH1 = { fg = "#E5E5E5", bold = true },
-            RenderMarkdownH2 = { fg = "#D0D0D0", bold = true },
-            RenderMarkdownH3 = { fg = "#B8B8B8", bold = true },
-            RenderMarkdownH4 = { fg = "#A0A0A0", bold = true },
-            RenderMarkdownH5 = { fg = "#888888", bold = true },
-            RenderMarkdownH6 = { fg = "#707070", bold = true },
-            RenderMarkdownH1Bg = { bg = "#2A2A2A" },
-            RenderMarkdownH2Bg = { bg = "#242424" },
-            RenderMarkdownH3Bg = { bg = "#1E1E1E" },
-            RenderMarkdownH4Bg = { bg = "#1A1A1A" },
-            RenderMarkdownH5Bg = { bg = "#161616" },
-            RenderMarkdownH6Bg = { bg = "#121212" },
-        }
-    end,
-}
+-- The config's own colors per scheme, keyed by the name given to :colorscheme
+-- and set after that scheme loads, so that they survive every :colorscheme,
+-- from the picker, its preview or a change of 'background'. A theme's spec
+-- fills its entry from its config, which lazy.nvim runs before the scheme's
+-- first ColorScheme. Each entry is a function so that it reads the scheme's
+-- palette when it applies, after the scheme's plugin has loaded.
+M.overrides = {}
 
 -- ── Terminal background ──────────────────────────────────────────────────────
 
