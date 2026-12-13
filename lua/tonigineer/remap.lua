@@ -33,7 +33,7 @@ map("n", "<C-/>", "gcc", { remap = true, desc = "Toggle comment line" })
 map("x", "<C-/>", "gc", { remap = true, desc = "Toggle comment" })
 map("o", "<C-/>", "gc", { remap = true, desc = "Comment textobject" })
 
--- ── Colorscheme picker ───────────────────────────────────────────────────────
+-- ── Colorscheme ──────────────────────────────────────────────────────────────
 
 map(
     "n",
@@ -42,6 +42,13 @@ map(
         require("telescope.builtin").colorscheme({ enable_preview = true })
     end,
     { desc = "Pick colorscheme" }
+)
+
+map(
+    "n",
+    "<leader>tb",
+    function() require("tonigineer.colorscheme").toggle_terminal_background() end,
+    { desc = "Terminal background" }
 )
 
 -- ── Rename through LSP or substitute ─────────────────────────────────────────

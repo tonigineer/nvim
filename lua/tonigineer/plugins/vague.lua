@@ -1,6 +1,8 @@
--- The theme at startup, which colorscheme.lua names and where the config's own
--- colors for it live. lazy.nvim loads it on :colorscheme, so it takes neither
--- lazy = false nor the priority of lazy.nvim's example for a main colorscheme.
+-- The theme at startup, which colorscheme.lua names. lazy.nvim loads it on
+-- :colorscheme, so it takes neither lazy = false nor the priority of
+-- lazy.nvim's example for a main colorscheme. The config's own colors for it
+-- are set here, and colorscheme.lua applies them after every :colorscheme
+-- vague, so that they survive switches.
 return {
     "vague-theme/vague.nvim",
     lazy = true,
@@ -79,5 +81,35 @@ return {
                 delta = "#f3be7c",
             },
         })
+
+        -- Not through vague's own on_highlights, which would define
+        -- render-markdown's groups when vague loads at startup, before
+        -- render-markdown, and so cost its headings their colors under every
+        -- other scheme, as apply_overrides in colorscheme.lua explains.
+        -- lazy.nvim runs config from its ColorSchemePre handler, before
+        -- colors/vague.lua is sourced, so these are in place for the first
+        -- ColorScheme.
+        --
+        -- telescope's selection and render-markdown's headings are tuned for
+        -- vague's dark look: white selection text would vanish on a light
+        -- scheme.
+        require("tonigineer.colorscheme").overrides.vague = function()
+            return {
+                MsgArea = { fg = require("vague").get_palette().comment },
+                TelescopeSelection = { fg = "#FFFFFF", bg = "none" },
+                RenderMarkdownH1 = { fg = "#E5E5E5", bold = true },
+                RenderMarkdownH2 = { fg = "#D0D0D0", bold = true },
+                RenderMarkdownH3 = { fg = "#B8B8B8", bold = true },
+                RenderMarkdownH4 = { fg = "#A0A0A0", bold = true },
+                RenderMarkdownH5 = { fg = "#888888", bold = true },
+                RenderMarkdownH6 = { fg = "#707070", bold = true },
+                RenderMarkdownH1Bg = { bg = "#2A2A2A" },
+                RenderMarkdownH2Bg = { bg = "#242424" },
+                RenderMarkdownH3Bg = { bg = "#1E1E1E" },
+                RenderMarkdownH4Bg = { bg = "#1A1A1A" },
+                RenderMarkdownH5Bg = { bg = "#161616" },
+                RenderMarkdownH6Bg = { bg = "#121212" },
+            }
+        end
     end,
 }

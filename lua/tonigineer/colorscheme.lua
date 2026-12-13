@@ -9,35 +9,20 @@ M.default = "vague"
 
 -- ── Overrides ────────────────────────────────────────────────────────────────
 
--- The config's own colors, set after the scheme of that name loads, so that
--- they survive every :colorscheme, from the picker, its preview or a change of
--- 'background'. Each is a function so that it runs once the scheme's plugin
--- has loaded and can read its palette.
-M.overrides = {
-    -- telescope's selection and render-markdown's headings are tuned for
-    -- vague's dark, transparent look: white selection text would vanish on a
-    -- light scheme.
-    vague = function()
-        return {
-            MsgArea = { fg = require("vague").get_palette().comment },
-            TelescopeSelection = { fg = "#FFFFFF", bg = "none" },
-            RenderMarkdownH1 = { fg = "#E5E5E5", bold = true },
-            RenderMarkdownH2 = { fg = "#D0D0D0", bold = true },
-            RenderMarkdownH3 = { fg = "#B8B8B8", bold = true },
-            RenderMarkdownH4 = { fg = "#A0A0A0", bold = true },
-            RenderMarkdownH5 = { fg = "#888888", bold = true },
-            RenderMarkdownH6 = { fg = "#707070", bold = true },
-            RenderMarkdownH1Bg = { bg = "#2A2A2A" },
-            RenderMarkdownH2Bg = { bg = "#242424" },
-            RenderMarkdownH3Bg = { bg = "#1E1E1E" },
-            RenderMarkdownH4Bg = { bg = "#1A1A1A" },
-            RenderMarkdownH5Bg = { bg = "#161616" },
-            RenderMarkdownH6Bg = { bg = "#121212" },
-        }
-    end,
-}
+-- The config's own colors per scheme, keyed by the name given to :colorscheme
+-- and set after that scheme loads, so that they survive every :colorscheme,
+-- from the picker, its preview or a change of 'background'. A theme's spec
+-- fills its entry from its config, which lazy.nvim runs before the scheme's
+-- first ColorScheme. Each entry is a function so that it reads the scheme's
+-- palette when it applies, after the scheme's plugin has loaded.
+M.overrides = {}
 
 -- ── Terminal background ──────────────────────────────────────────────────────
+
+-- On, every scheme shows the terminal's background in place of its own window,
+-- float, bar and menu backgrounds. Off, each keeps its own, as it ships.
+-- <leader>tb switches it for the session.
+M.terminal_background = true
 
 -- The window, float, bar and menu groups whose background goes, so that the
 -- terminal's shows. They are the eight groups vague's transparent mode clears
@@ -95,10 +80,10 @@ for _, name in ipairs({
     panels[name] = true
 end
 
--- Every scheme gives up its background, even one whose look doesn't match the
--- terminal's, such as vague on a light terminal or rose-pine-dawn on a dark
--- one, where its text is then hard to read: the user wants the terminal's
--- color throughout. A check against 'background' couldn't tell the terminal's
+-- No scheme is spared for a look that doesn't match the terminal's, such as
+-- vague on a light terminal or rose-pine-dawn on a dark one, where its text is
+-- then hard to read: turning M.terminal_background off is the way back to its
+-- own background. A check against 'background' couldn't tell the terminal's
 -- look anyway, since most light schemes set it while they load.
 local function clear_backgrounds()
     local editor = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
@@ -141,6 +126,15 @@ local function apply_overrides()
     end
 end
 
+-- Once cleared, a scheme's own backgrounds exist nowhere but in the scheme, so
+-- loading it again is the one way back to them, and turning the rule on takes
+-- the same path. Without a scheme, as after E185 at startup, only the setting
+-- changes.
+function M.toggle_terminal_background()
+    M.terminal_background = not M.terminal_background
+    if scheme then vim.cmd.colorscheme(scheme) end
+end
+
 function M.setup()
     local group =
         vim.api.nvim_create_augroup("tonigineer-colorscheme", { clear = true })
@@ -148,7 +142,7 @@ function M.setup()
         group = group,
         callback = function(args)
             scheme = args.match
-            clear_backgrounds()
+            if M.terminal_background then clear_backgrounds() end
             apply_overrides()
         end,
     })
